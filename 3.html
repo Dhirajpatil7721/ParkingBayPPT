@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Subscription Comparison</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 30px 60px 10px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        /* Card Styling */
+        .plan-card {
+            flex: 1;
+            height: 100%;
+            max-height: 480px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        /* Base Plan Styles */
+        .card-base {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .header-base {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 16px 16px 0 0;
+            text-align: center;
+        }
+
+        /* Premium Plan Styles */
+        .card-premium {
+            border: 2px solid #f59e0b; /* Gold border */
+            box-shadow: 0 20px 25px -5px rgba(30, 58, 138, 0.15);
+            transform: scale(1.02); /* Slight lift */
+        }
+        .header-premium {
+            background-color: #1e3a8a; /* Navy bg */
+            padding: 30px;
+            border-radius: 14px 14px 0 0; /* Slightly less to account for border */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Ribbon */
+        .ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: #f59e0b;
+            color: #fff;
+            padding: 5px 30px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .price-large {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        .price-period {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .features-list {
+            padding: 30px;
+            flex: 1;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: #475569;
+        }
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .check-base {
+            background-color: #e2e8f0;
+            color: #64748b;
+        }
+        .check-premium {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .cta-button {
+            margin: 0 30px 30px 30px;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .btn-base {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+        .btn-premium {
+            background-color: #f59e0b;
+            color: white;
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-parking text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">User Subscription Comparison</h1>
+<p class="text-gray-500 mt-2 text-lg">Converting occasional users into loyal subscribers with tangible benefits</p>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<!-- Base Plan Card -->
+<div class="plan-card card-base">
+<div class="header-base">
+<h3 class="text-gray-500 font-bold uppercase tracking-wider mb-2">Base Plan</h3>
+<div class="text-gray-800">
+<span class="text-2xl font-bold align-top">₹</span>
+<span class="price-large">0</span>
+</div>
+<p class="text-gray-500 mt-2">Pay as you go</p>
+</div>
+<div class="features-list">
+<div class="feature-item">
+<div class="check-icon check-base"><i class="fas fa-check"></i></div>
+<p>Standard Booking Access</p>
+</div>
+<div class="feature-item">
+<div class="check-icon check-base"><i class="fas fa-check"></i></div>
+<p>Basic Support</p>
+</div>
+<div class="feature-item">
+<div class="check-icon check-base"><i class="fas fa-info"></i></div>
+<p class="text-sm text-gray-500">Convenience fee applies (₹2 - ₹5)</p>
+</div>
+</div>
+<div class="cta-button btn-base">
+<p>Default Plan</p>
+</div>
+</div>
+<!-- Premium Plan Card -->
+<div class="plan-card card-premium">
+<div class="ribbon">Best Value</div>
+<div class="header-premium">
+<h3 class="text-yellow-400 font-bold uppercase tracking-wider mb-2"><i class="fas fa-crown mr-2"></i>Premium</h3>
+<div class="text-white">
+<span class="text-2xl font-bold align-top text-yellow-400">₹</span>
+<span class="price-large text-white">99</span>
+<span class="price-period text-gray-300">/ Year</span>
+</div>
+<p class="text-blue-200 mt-2">For frequent parkers</p>
+</div>
+<div class="features-list">
+<div class="feature-item">
+<div class="check-icon check-premium"><i class="fas fa-bolt"></i></div>
+<p class="font-semibold text-gray-800">Priority Booking</p>
+</div>
+<div class="feature-item">
+<div class="check-icon check-premium"><i class="fas fa-tag"></i></div>
+<p class="font-semibold text-gray-800">Exclusive Discounts</p>
+</div>
+<div class="feature-item">
+<div class="check-icon check-premium"><i class="fas fa-hourglass-half"></i></div>
+<p class="font-semibold text-gray-800">Last-Minute Extension</p>
+</div>
+<div class="feature-item opacity-75">
+<div class="check-icon bg-gray-100 text-gray-400"><i class="fas fa-info"></i></div>
+<p class="text-sm text-gray-500">Standard convenience fee applies</p>
+</div>
+</div>
+<div class="cta-button btn-premium">
+<p>Subscribe Now</p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">3</div>
+</div>
+</body>
+</html>

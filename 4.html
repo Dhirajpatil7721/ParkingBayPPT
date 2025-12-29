@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor-Side Pricing Model</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        /* Decor Elements */
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 40px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Table Styling */
+        .pricing-table-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.1);
+            background-color: white;
+            border: 1px solid #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #0f172a; /* Slightly darker for vendor side contrast */
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 18px 24px;
+            text-align: left;
+            font-size: 14px;
+        }
+        td {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .row-group-bg {
+            background-color: #f8fafc;
+        }
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0f2fe;
+            color: #0369a1; /* Different shade for vendor */
+            border-radius: 8px;
+            margin-right: 12px;
+        }
+        .price-tag {
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 1.1rem;
+        }
+        .price-free {
+            color: #0d9488;
+        }
+        .highlight-premium {
+            color: #f59e0b; /* Gold */
+        }
+        .description-text {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        /* Bottom highlight */
+        .key-insight {
+            margin-top: 30px;
+            background-color: #eff6ff;
+            border-left: 4px solid #1d4ed8;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            border-radius: 0 8px 8px 0;
+        }
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+        .tag-blue { background-color: #dbeafe; color: #1e40af; }
+        .tag-indigo { background-color: #e0e7ff; color: #3730a3; }
+        .tag-purple { background-color: #ede9fe; color: #5b21b6; }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-building text-2xl text-blue-700 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">Vendor-Side Pricing Model</h1>
+<p class="text-gray-500 mt-2 text-lg">Flexible tiers and commission structures enabling partner success</p>
+</div>
+<div class="text-right">
+<div class="bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-100">
+<p class="text-indigo-900 font-semibold text-sm"><i class="fas fa-handshake mr-2"></i>B2B Revenue</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<div class="pricing-table-container">
+<table>
+<thead>
+<tr>
+<th style="width: 8%;">No.</th>
+<th style="width: 25%;">Feature</th>
+<th style="width: 20%;">Plan / Condition</th>
+<th style="width: 20%;">Price</th>
+<th style="width: 27%;">Description</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1: Purchasing -->
+<tr>
+<td class="font-mono text-gray-400">01</td>
+<td>
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-store"></i></div>
+<span class="font-semibold text-gray-800">Purchasing Plans</span>
+</div>
+</td>
+<td>
+<div class="flex flex-col space-y-1">
+<span class="text-sm font-medium text-gray-700">3 Months</span>
+<span class="text-sm font-medium text-gray-700">6 Months</span>
+<span class="text-sm font-medium text-gray-700">12 Months</span>
+</div>
+</td>
+<td>
+<div class="flex flex-col space-y-1">
+<span class="price-tag text-base">₹900</span>
+<span class="price-tag text-base">₹1500</span>
+<span class="price-tag text-base">₹3100</span>
+</div>
+</td>
+<td class="description-text">
+<p>Standard app purchasing fees for vendors to list spaces on the platform.</p>
+</td>
+</tr>
+<!-- Row 2: Commission -->
+<!-- <tr class="row-group-bg">
+<td class="font-mono text-gray-400">02</td>
+<td>
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-percent"></i></div>
+<span class="font-semibold text-gray-800">Commission</span>
+</div>
+</td>
+<td><span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Per Booking</span></td>
+<td class="price-tag">8% – 15%</td>
+<td class="description-text">Variable platform commission deducted automatically from each completed booking.</td>
+</tr> -->
+<!-- Row 3 & 4: Subscription -->
+<tr>
+<td class="font-mono text-gray-400" rowspan="2">02</td>
+<td rowspan="2">
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-award"></i></div>
+<span class="font-semibold text-gray-800">Subscription</span>
+</div>
+</td>
+<td><span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Base</span></td>
+<td class="price-tag price-free">₹0</td>
+<td class="description-text">Normal listing capability for single slot owners.</td>
+</tr>
+<tr>
+<td><span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium border border-yellow-200">Premium</span></td>
+<td class="price-tag highlight-premium">₹99 <span class="text-sm font-normal text-gray-500">/ Lifetime</span></td>
+<td class="description-text">
+<ul class="list-none space-y-1">
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Multiple slots management</li>
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Advanced analytics</li>
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Revenue pie charts</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Insight Box -->
+<div class="key-insight">
+<i class="fas fa-chart-line text-blue-600 text-2xl mr-4"></i>
+<div>
+<h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Vendor Acquisition Strategy</h4>
+<p class="text-blue-800 text-sm">The <strong>₹99 Lifetime Premium</strong> acts as an attractive low-barrier entry point, rapidly onboarding vendors while locking them into the ecosystem for long-term commission generation.</p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">4</div>
+</div>
+</body>
+</html>

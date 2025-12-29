@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extra / Indirect Earnings</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        /* Decor Elements */
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 40px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Table Styling */
+        .table-wrapper {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.08);
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            margin-top: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #0d9488; /* Teal header for variety/distinction from main pricing */
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 14px;
+        }
+        td {
+            padding: 24px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tr:hover {
+            background-color: #f0fdfa;
+        }
+        
+        .source-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border-radius: 10px;
+            margin-right: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .payer-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #f1f5f9;
+            color: #475569;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+        }
+        
+        .price-model {
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 1.05rem;
+        }
+        
+        .description-text {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Bottom Info Box */
+        .info-box {
+            margin-top: auto;
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-layer-group text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">Extra / Indirect Earnings</h1>
+<p class="text-gray-500 mt-2 text-lg">Secondary revenue streams maximizing platform monetization</p>
+</div>
+<div class="text-right">
+<div class="bg-teal-50 px-4 py-2 rounded-lg border border-teal-100">
+<p class="text-teal-800 font-semibold text-sm"><i class="fas fa-plus-circle mr-2"></i>Value Additions</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th style="width: 8%;">No.</th>
+<th style="width: 25%;">Source</th>
+<th style="width: 20%;">Who Pays</th>
+<th style="width: 20%;">Price Model</th>
+<th style="width: 27%;">Description</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 -->
+<tr>
+<td class="font-mono text-gray-400">01</td>
+<td>
+<div class="flex items-center">
+<div class="source-icon-wrapper text-purple-600 bg-purple-50">
+<i class="fas fa-bullhorn"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Advertising</p>
+</div>
+</div>
+</td>
+<td>
+<div class="payer-badge">Ad Agencies</div>
+</td>
+<td class="price-model text-purple-800">₹ --- <span class="text-xs font-normal text-gray-500 block">Dynamic Rate</span></td>
+<td class="description-text">
+<p>Targeted advertisements integrated seamlessly without breaking the user booking flow.</p>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr>
+<td class="font-mono text-gray-400">02</td>
+<td>
+<div class="flex items-center">
+<div class="source-icon-wrapper text-teal-600 bg-teal-50">
+<i class="fas fa-server"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Platform Fee</p>
+</div>
+</div>
+</td>
+<td>
+<div class="payer-badge">End User</div>
+</td>
+<td class="price-model text-teal-800">₹1 - ₹2 <span class="text-xs font-normal text-gray-500 block">per booking</span></td>
+<td class="description-text">
+<p>Small operational charge applied to every successful transaction to cover maintenance.</p>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr>
+<td class="font-mono text-gray-400">03</td>
+<td>
+<div class="flex items-center">
+<div class="source-icon-wrapper text-orange-600 bg-orange-50">
+<i class="fas fa-store-alt"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Nearby Visibility</p>
+</div>
+</div>
+</td>
+<td>
+<div class="payer-badge">Local Businesses</div>
+<p class="text-xs text-gray-400 mt-1 pl-1">Restaurants, Cafés, Lodges</p>
+</td>
+<td class="price-model text-orange-800">Contract Based</td>
+<td class="description-text">
+<p>Promotional visibility for local establishments shown to users parking in the vicinity.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Additional Context -->
+<div class="info-box">
+<i class="fas fa-lightbulb text-yellow-600 text-xl mr-3 mt-1"></i>
+<div>
+<h4 class="font-bold text-yellow-900 mb-1">Ecosystem Synergy</h4>
+<p class="text-yellow-800 text-sm leading-relaxed">
+                        These indirect earnings leverage the captive audience of drivers. <strong>Nearby Visibility</strong> creates a hyper-local advertising network, turning parking lots into discovery hubs for local commerce.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">7</div>
+</div>
+</body>
+</html>

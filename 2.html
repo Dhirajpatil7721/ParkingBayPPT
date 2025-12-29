@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User-Side Pricing Overview</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        /* Decor Elements */
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background: linear-gradient(90deg, #1e3a8a 0%, #0d9488 100%); /* Navy to Teal */
+            /* Gradient allowed in bar, or solid color fallback */
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 40px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Table Styling */
+        .pricing-table-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.1);
+            background-color: white;
+            border: 1px solid #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 18px 24px;
+            text-align: left;
+            font-size: 14px;
+        }
+        td {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .row-group-bg {
+            background-color: #f8fafc;
+        }
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0f2fe;
+            color: #0d9488;
+            border-radius: 8px;
+            margin-right: 12px;
+        }
+        .price-tag {
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 1.1rem;
+        }
+        .price-free {
+            color: #0d9488;
+        }
+        .highlight-premium {
+            color: #f59e0b; /* Gold */
+        }
+        .description-text {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        /* Bottom highlight */
+        .key-insight {
+            margin-top: 30px;
+            background-color: #f0fdfa;
+            border-left: 4px solid #0d9488;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            border-radius: 0 8px 8px 0;
+        }
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-parking text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">User-Side Pricing Overview</h1>
+<p class="text-gray-500 mt-2 text-lg">Transparent pricing model designed for user retention and flexibility</p>
+</div>
+<div class="text-right">
+<div class="bg-blue-50 px-4 py-2 rounded-lg border border-blue-100">
+<p class="text-blue-900 font-semibold text-sm"><i class="fas fa-users mr-2"></i>End-User Focus</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<div class="pricing-table-container">
+<table>
+<thead>
+<tr>
+<th style="width: 8%;">No.</th>
+<th style="width: 25%;">Feature</th>
+<th style="width: 20%;">Plan / Condition</th>
+<th style="width: 17%;">Price</th>
+<th style="width: 30%;">Description</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1: Convenience Fee -->
+<tr>
+<td class="font-mono text-gray-400">01</td>
+<td>
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+<span class="font-semibold text-gray-800">Convenience Fee</span>
+</div>
+</td>
+<td><span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm font-medium">Per Booking</span></td>
+<td class="price-tag">₹2 - ₹5</td>
+<td class="description-text">Platform fee shown transparently before payment confirmation</td>
+</tr>
+<!-- Row 2 & 3: Subscription -->
+<tr class="row-group-bg">
+<td class="font-mono text-gray-400" rowspan="2">02</td>
+<td rowspan="2">
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-crown"></i></div>
+<span class="font-semibold text-gray-800">Subscription</span>
+</div>
+</td>
+<td><span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Base</span></td>
+<td class="price-tag price-free">₹0</td>
+<td class="description-text">Standard booking access for all users</td>
+</tr>
+<tr class="row-group-bg">
+<td><span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium border border-yellow-200">Premium</span></td>
+<td class="price-tag highlight-premium">₹99 / Year</td>
+<td class="description-text">
+<ul class="list-none space-y-1">
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Priority booking</li>
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Exclusive discounts</li>
+<li><i class="fas fa-check text-green-500 text-xs mr-1"></i> Last-minute extension</li>
+</ul>
+</td>
+</tr>
+<!-- Row 4 & 5: Cancellation Fee -->
+<tr>
+<td class="font-mono text-gray-400" rowspan="2">03</td>
+<td rowspan="2">
+<div class="flex items-center">
+<div class="feature-icon"><i class="fas fa-ban"></i></div>
+<span class="font-semibold text-gray-800">Cancellation Fee</span>
+</div>
+</td>
+<td>
+<div class="text-sm font-medium text-gray-700">Within 5 min</div>
+</td>
+<td class="price-tag price-free">Free</td>
+<td class="description-text">No charge for immediate cancellations</td>
+</tr>
+<tr>
+<td>
+<div class="text-sm font-medium text-gray-700">After 5 min</div>
+</td>
+<td class="price-tag text-red-600">20%</td>
+<td class="description-text">Auto-deduction to compensate slot reservation time</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Insight Box -->
+<div class="key-insight">
+<i class="fas fa-lightbulb text-teal-600 text-2xl mr-4"></i>
+<div>
+<h4 class="font-bold text-teal-900 text-sm uppercase mb-1">Pricing Strategy Insight</h4>
+<p class="text-teal-800 text-sm">The <strong>Premium Subscription (₹99/yr)</strong> is priced for high volume adoption, creating a recurring revenue stream while offering tangible convenience benefits like booking extensions.</p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">2</div>
+</div>
+</body>
+</html>

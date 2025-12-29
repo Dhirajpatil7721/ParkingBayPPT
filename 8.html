@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revenue Model Flow Infographic</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 30px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Ecosystem Layout */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 280px;
+            grid-template-rows: 1fr auto;
+            gap: 40px;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Entity Cards */
+        .entity-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            z-index: 20;
+        }
+
+        .card-user { border-top: 6px solid #0d9488; }
+        .card-platform { 
+            border: 2px solid #1e3a8a; 
+            background: linear-gradient(to bottom, #f8fafc, #eff6ff);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+            justify-content: center;
+        }
+        .card-vendor { border-top: 6px solid #475569; }
+        .card-partners { 
+            grid-column: 2; 
+            flex-direction: row;
+            justify-content: space-between;
+            height: 100px;
+            margin-top: 20px;
+            border-top: 6px solid #f59e0b;
+        }
+
+        .icon-large {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .entity-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        /* Revenue Items List */
+        .revenue-list {
+            width: 100%;
+            margin-top: 16px;
+        }
+        .revenue-item {
+            background-color: #f1f5f9;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .revenue-price {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .bg-teal-subtle { background-color: #f0fdfa; color: #0f766e; }
+        .bg-navy-subtle { background-color: #eff6ff; color: #1e3a8a; }
+        .bg-gold-subtle { background-color: #fffbeb; color: #b45309; }
+        
+        /* Platform Central Box Styles */
+        .platform-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .platform-logo {
+            font-size: 56px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: white;
+            border-radius: 50%;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* Connectors / Arrows */
+        .flow-arrow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .arrow-line {
+            position: absolute;
+            background-color: #cbd5e1;
+            height: 2px;
+        }
+        
+        .arrow-head {
+            position: absolute;
+            font-size: 16px;
+            color: #cbd5e1;
+        }
+
+        /* Specific Connectors */
+        .connector-label {
+            position: absolute;
+            background-color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            z-index: 6;
+        }
+
+        .label-user-plat { top: 30%; left: 23%; }
+        .label-plat-vendor { top: 30%; right: 23%; }
+        .label-vendor-plat { bottom: 40%; right: 23%; }
+        .label-partner-plat { bottom: 22%; left: 50%; transform: translateX(-50%); }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        
+        /* SVG Overlay for curved lines */
+        .svg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .flow-path {
+            fill: none;
+            stroke: #cbd5e1;
+            stroke-width: 2;
+            stroke-dasharray: 8 4;
+            animation: flowAnimation 30s linear infinite;
+        }
+        
+        .flow-path-solid {
+            fill: none;
+            stroke: #94a3b8;
+            stroke-width: 3;
+        }
+
+        @keyframes flowAnimation {
+            to { stroke-dashoffset: -100; }
+        }
+
+        .money-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: auto;
+        }
+        .money-in { color: #166534; background: #dcfce7; }
+        .money-out { color: #991b1b; background: #fee2e2; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-project-diagram text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">Revenue Model Architecture</h1>
+<p class="text-gray-500 mt-2 text-lg">Integrated financial ecosystem connecting users, vendors, and partners</p>
+</div>
+<div class="text-right">
+<div class="bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-100">
+<p class="text-indigo-900 font-semibold text-sm"><i class="fas fa-exchange-alt mr-2"></i>Cash Flow Map</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<!-- SVG Connections -->
+<svg class="svg-overlay" height="100%" width="100%">
+<!-- User to Platform -->
+<path class="flow-path-solid" d="M 320 250 L 500 250" marker-end="url(#arrowhead)"></path>
+<!-- Platform to Vendor (Payout) -->
+<path class="flow-path-solid" d="M 780 250 L 960 250" marker-end="url(#arrowhead)"></path>
+<!-- Vendor Back to Platform (Fees) - Curved -->
+<path class="flow-path" d="M 960 350 C 880 350, 880 400, 700 400 L 640 400" marker-end="url(#arrowhead-orange)" stroke="#f59e0b"></path>
+<!-- Partners to Platform - Upward -->
+<path class="flow-path" d="M 640 580 L 640 500" marker-end="url(#arrowhead)"></path>
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#94a3b8" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+<marker id="arrowhead-orange" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#f59e0b" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+</svg>
+<!-- Connector Labels -->
+<div class="connector-label label-user-plat">
+<i class="fas fa-arrow-right mr-1 text-teal-600"></i> Bookings + Fees
+        </div>
+<div class="connector-label label-plat-vendor">
+            Payouts <i class="fas fa-arrow-right ml-1 text-blue-600"></i>
+</div>
+<div class="connector-label label-vendor-plat" style="border-color: #f59e0b; color: #b45309;">
+<i class="fas fa-arrow-left mr-1"></i> Subscriptions &amp; Plans
+        </div>
+<div class="connector-label label-partner-plat">
+<i class="fas fa-arrow-up mr-1 text-purple-600"></i> Ad Revenue
+        </div>
+<div class="ecosystem-grid">
+<!-- Left: Users -->
+<div class="entity-card card-user">
+<i class="fas fa-users icon-large text-teal-600"></i>
+<h3 class="entity-title">End Users</h3>
+<p class="text-sm text-gray-500 mb-4 text-center">Drivers looking for parking</p>
+<div class="revenue-list">
+<div class="revenue-item bg-teal-subtle">
+<span>Convenience Fee</span>
+<span class="revenue-price">₹2 - ₹5</span>
+</div>
+<div class="revenue-item bg-teal-subtle">
+<span>Platform Fee</span>
+<span class="revenue-price">₹1 - ₹2</span>
+</div>
+<div class="revenue-item bg-gold-subtle">
+<span>Premium Sub.</span>
+<span class="revenue-price">₹99/yr</span>
+</div>
+</div>
+</div>
+<!-- Center: Platform -->
+<div class="entity-card card-platform">
+<div class="platform-header">
+<div class="platform-logo">
+<i class="fas fa-layer-group"></i>
+</div>
+<h2 class="text-2xl font-bold text-navy-900">Platform Treasury</h2>
+<p class="text-sm text-gray-500">Revenue Aggregation &amp; Processing</p>
+</div>
+<div class="w-full bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+<h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Revenue Capture</h4>
+<div class="flex justify-between items-center border-b border-gray-100 pb-2 mb-2">
+<span class="text-sm text-gray-700">Commission</span>
+<span class="money-badge money-in">8% - 15%</span>
+</div>
+<div class="flex justify-between items-center border-b border-gray-100 pb-2 mb-2">
+<span class="text-sm text-gray-700">Vendor Plans</span>
+<span class="money-badge money-in">₹900 - ₹3100</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-gray-700">Ad Revenue</span>
+<span class="money-badge money-in">Market Rate</span>
+</div>
+</div>
+</div>
+<!-- Right: Vendors -->
+<div class="entity-card card-vendor">
+<i class="fas fa-parking icon-large text-gray-600"></i>
+<h3 class="entity-title">Vendors</h3>
+<p class="text-sm text-gray-500 mb-4 text-center">Space owners &amp; operators</p>
+<div class="revenue-list">
+<div class="revenue-item bg-gray-100">
+<span>Commission</span>
+<span class="money-badge money-out">8% - 15%</span>
+</div>
+<div class="revenue-item bg-gray-100">
+<span>Purchasing</span>
+<span class="money-badge money-out">₹900+</span>
+</div>
+<div class="revenue-item bg-gold-subtle">
+<span>Premium Life</span>
+<span class="money-badge money-out">₹99</span>
+</div>
+</div>
+</div>
+<!-- Bottom: Partners (Spans center column in grid but we use flex inside to split) -->
+<div class="entity-card card-partners flex items-center px-8">
+<div class="flex items-center">
+<div class="bg-purple-100 p-3 rounded-full mr-4 text-purple-600">
+<i class="fas fa-ad text-xl"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-800">Ad Agencies</h4>
+<p class="text-xs text-gray-500">In-app advertising</p>
+</div>
+</div>
+<div class="h-10 w-px bg-gray-200 mx-4"></div>
+<div class="flex items-center">
+<div class="bg-orange-100 p-3 rounded-full mr-4 text-orange-600">
+<i class="fas fa-map-marked-alt text-xl"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-800">Local Biz</h4>
+<p class="text-xs text-gray-500">Nearby Visibility</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">8</div>
+</div>
+</body>
+</html>

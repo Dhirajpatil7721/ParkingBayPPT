@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Platform Benefits for Vendors</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        /* Decor Elements */
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 30px 60px 10px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px 60px 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Grid Layout */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 24px;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Special positioning for the last two items to center them */
+        .benefit-card:nth-child(4) {
+            grid-column-start: 1; /* Visual offset handled by flex wrapper in reality or margin */
+            margin-left: auto; 
+        }
+        .benefit-card:nth-child(5) {
+            margin-right: auto;
+        }
+        
+        /* Revised layout approach: Flex wrap for better centering of 5 items */
+        .flex-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            height: 100%;
+            align-content: center;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px 28px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            width: calc(33.333% - 16px); /* 3 in a row */
+            min-height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        /* Adjust width for the bottom row to keep visual balance */
+        .benefit-card.bottom-row {
+            width: calc(33.333% - 16px);
+        }
+
+        /* Card Styling */
+        .card-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Color Variations */
+        .style-teal .card-icon-box { background-color: #f0fdfa; color: #0d9488; }
+        .style-teal:hover { border-top: 4px solid #0d9488; padding-top: 20px; }
+        
+        .style-navy .card-icon-box { background-color: #eff6ff; color: #1e3a8a; }
+        .style-navy:hover { border-top: 4px solid #1e3a8a; padding-top: 20px; }
+        
+        .style-gold .card-icon-box { background-color: #fffbeb; color: #d97706; }
+        .style-gold:hover { border-top: 4px solid #f59e0b; padding-top: 20px; }
+        
+        .style-purple .card-icon-box { background-color: #f3e8ff; color: #7e22ce; }
+        .style-purple:hover { border-top: 4px solid #9333ea; padding-top: 20px; }
+        
+        .style-green .card-icon-box { background-color: #f0fdf4; color: #15803d; }
+        .style-green:hover { border-top: 4px solid #16a34a; padding-top: 20px; }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        
+        .bg-pattern {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 300px;
+            height: 300px;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-thumbs-up text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">Platform Benefits for Vendors</h1>
+<p class="text-gray-500 mt-2 text-lg">Why parking owners choose our ecosystem for growth</p>
+</div>
+<div class="text-right">
+<div class="bg-blue-50 px-4 py-2 rounded-lg border border-blue-100">
+<p class="text-blue-900 font-semibold text-sm"><i class="fas fa-check-double mr-2"></i>Key Advantages</p>
+</div>
+</div>
+</div>
+<!-- Background Pattern -->
+<svg class="bg-pattern" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M45.7,-76.3C58.9,-69.3,69.1,-55.6,76.3,-40.8C83.5,-26,87.6,-10.1,84.6,4.2C81.6,18.5,71.5,31.2,61.4,42.4C51.3,53.6,41.2,63.3,29.3,68.9C17.4,74.5,3.7,76,-9.6,74.9C-22.9,73.8,-35.8,70.1,-46.8,63.1C-57.8,56.1,-66.9,45.8,-74.1,33.9C-81.3,22,-86.6,8.5,-84.9,-4.3C-83.2,-17.1,-74.5,-29.2,-64.3,-38.8C-54.1,-48.4,-42.4,-55.5,-30.9,-63.4C-19.4,-71.3,-8.1,-80,4.8,-81.1C17.7,-82.2,35.4,-75.7,45.7,-76.3Z" fill="#1e3a8a" transform="translate(100 100)"></path>
+</svg>
+<!-- Main Content -->
+<div class="main-content z-10">
+<div class="flex-grid">
+<!-- Card 1: Transparency -->
+<div class="benefit-card style-teal">
+<div class="card-icon-box">
+<i class="fas fa-file-invoice-dollar"></i>
+</div>
+<h3 class="card-title">Transparency</h3>
+<p class="card-desc">
+                    Complete clarity on fee structures with no hidden charges. Automated deductions and real-time financial reporting ensure you always know where every rupee comes from.
+                </p>
+</div>
+<!-- Card 2: Control -->
+<div class="benefit-card style-navy">
+<div class="card-icon-box">
+<i class="fas fa-sliders-h"></i>
+</div>
+<h3 class="card-title">Control</h3>
+<p class="card-desc">
+                    Advanced tools to stop money leakage. Configure cancellation rules, view audit trails, and manage slot availability instantly to prevent unauthorized usage.
+                </p>
+</div>
+<!-- Card 3: Insights -->
+<div class="benefit-card style-gold">
+<div class="card-icon-box">
+<i class="fas fa-chart-bar"></i>
+</div>
+<h3 class="card-title">Insights</h3>
+<p class="card-desc">
+                    Data-driven decision making with analytics on peak hours, slot performance, and revenue trends. Understand your parking patterns to optimize pricing.
+                </p>
+</div>
+<!-- Card 4: Scalability -->
+<div class="benefit-card bottom-row style-purple">
+<div class="card-icon-box">
+<i class="fas fa-expand-arrows-alt"></i>
+</div>
+<h3 class="card-title">Scalability</h3>
+<p class="card-desc">
+                    Grow without friction. Manage multiple parking slots across different locations from a single dashboard. Tap into All-India demand access immediately.
+                </p>
+</div>
+<!-- Card 5: Simplicity -->
+<div class="benefit-card bottom-row style-green">
+<div class="card-icon-box">
+<i class="fas fa-bolt"></i>
+</div>
+<h3 class="card-title">Simplicity</h3>
+<p class="card-desc">
+                    Zero friction onboarding. Start with a Base listing at <strong>₹0</strong> and upgrade to Lifetime Premium for just <strong>₹99</strong>. No complex contracts or recurring monthly fees.
+                </p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">9</div>
+</div>
+</body>
+</html>

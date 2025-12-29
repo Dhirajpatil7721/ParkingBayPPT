@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing Summary &amp; Competitive Edge</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        /* Decor Elements */
+        .top-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #1e3a8a; 
+        }
+        .header-section {
+            padding: 30px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 10px 60px 40px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Pricing Summary Section */
+        .pricing-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            flex: 2;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .header-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .kpi-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .kpi-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .kpi-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .kpi-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .kpi-value {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+            background: #f8fafc;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Competitive Edge Section */
+        .edge-section {
+            flex: 1;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+            margin-left: 12px;
+        }
+
+        .edge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+
+        .edge-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .edge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .edge-content h4 {
+            font-weight: 700;
+            color: #1e3a8a;
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+        }
+
+        .edge-content p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Styles per Pricing Card */
+        .style-user .card-header { background-color: #f0fdfa; }
+        .style-user .header-icon { background-color: #ccfbf1; color: #0d9488; }
+        .style-user .kpi-value { color: #0f766e; }
+
+        .style-vendor .card-header { background-color: #eff6ff; }
+        .style-vendor .header-icon { background-color: #dbeafe; color: #1e3a8a; }
+        .style-vendor .kpi-value { color: #1e40af; }
+
+        .style-extra .card-header { background-color: #fffbeb; }
+        .style-extra .header-icon { background-color: #fef3c7; color: #d97706; }
+        .style-extra .kpi-value { color: #b45309; }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="flex items-center mb-2">
+<i class="fas fa-flag-checkered text-2xl text-teal-600 mr-3"></i>
+<span class="text-sm font-bold tracking-wider text-gray-500 uppercase">ParkingBay Platform</span>
+</div>
+<h1 class="text-4xl font-bold title-text">Pricing Summary &amp; Competitive Edge</h1>
+<p class="text-gray-500 mt-2 text-lg">Key financial levers and strategic market positioning</p>
+</div>
+<div class="text-right">
+<div class="bg-gray-100 px-4 py-2 rounded-lg border border-gray-200">
+<p class="text-gray-700 font-semibold text-sm"><i class="fas fa-clipboard-check mr-2"></i>Executive Recap</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<!-- Top Row: Pricing Cards -->
+<div class="pricing-section">
+<!-- User Side -->
+<div class="pricing-card style-user">
+<div class="card-header">
+<div class="header-icon"><i class="fas fa-user"></i></div>
+<div class="header-title">User Ecosystem</div>
+</div>
+<div class="kpi-list">
+<div class="kpi-item">
+<span class="kpi-label">Convenience Fee</span>
+<span class="kpi-value">₹2 - ₹5</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Premium Plan</span>
+<span class="kpi-value">₹99 / Year</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Cancellation (&gt;5m)</span>
+<span class="kpi-value">20% Fee</span>
+</div>
+</div>
+</div>
+<!-- Vendor Side -->
+<div class="pricing-card style-vendor">
+<div class="card-header">
+<div class="header-icon"><i class="fas fa-store-alt"></i></div>
+<div class="header-title">Vendor Ecosystem</div>
+</div>
+<div class="kpi-list">
+<div class="kpi-item">
+<span class="kpi-label">Commission</span>
+<span class="kpi-value">8% - 15%</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Purchasing Plans</span>
+<span class="kpi-value">₹900 - ₹3100</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Premium Lifetime</span>
+<span class="kpi-value">₹99</span>
+</div>
+</div>
+</div>
+<!-- Extra Revenue -->
+<div class="pricing-card style-extra">
+<div class="card-header">
+<div class="header-icon"><i class="fas fa-coins"></i></div>
+<div class="header-title">Extra Revenue</div>
+</div>
+<div class="kpi-list">
+<div class="kpi-item">
+<span class="kpi-label">Platform Fee</span>
+<span class="kpi-value">₹1 - ₹2</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Advertising</span>
+<span class="kpi-value">Market Rate</span>
+</div>
+<div class="kpi-item">
+<span class="kpi-label">Nearby Visibility</span>
+<span class="kpi-value">Contract</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Competitive Edge -->
+<div class="edge-section">
+<div class="section-title">Why We Win</div>
+<div class="edge-grid">
+<!-- Edge 1 -->
+<div class="edge-item">
+<div class="edge-icon">
+<i class="fas fa-search-dollar"></i>
+</div>
+<div class="edge-content">
+<h4>Transparent Pricing</h4>
+<p>Clear fee structures for both users and vendors build trust and reduce friction in adoption.</p>
+</div>
+</div>
+<!-- Edge 2 -->
+<div class="edge-item">
+<div class="edge-icon">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="edge-content">
+<h4>Multi-Sided Revenue</h4>
+<p>Resilient model monetizing transactions, subscriptions, and advertising simultaneously.</p>
+</div>
+</div>
+<!-- Edge 3 -->
+<div class="edge-item">
+<div class="edge-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="edge-content">
+<h4>Data-Led Operations</h4>
+<p>Analytics empower owners to control leakage and optimize slot utilization effectively.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="page-number">11</div>
+</div>
+</body>
+</html>
